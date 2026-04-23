@@ -1,0 +1,627 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: mysql5045.site4now.net
+-- Tiempo de generación: 22-04-2026 a las 04:41:28
+-- Versión del servidor: 8.0.36
+-- Versión de PHP: 8.3.8
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `db_ac8548_deamor`
+--
+CREATE DATABASE IF NOT EXISTS `db_ac8548_deamor` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci;
+USE `db_ac8548_deamor`;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `asignacion_permisos`
+--
+
+CREATE TABLE `asignacion_permisos` (
+  `id_asignacion` int NOT NULL,
+  `id_rol` int DEFAULT NULL,
+  `id_pagina` int DEFAULT NULL,
+  `id_permiso` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `categorias`
+--
+
+CREATE TABLE `categorias` (
+  `id_categoria` int NOT NULL,
+  `nombre_categoria` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `categorias`
+--
+
+INSERT INTO `categorias` (`id_categoria`, `nombre_categoria`) VALUES
+(1, 'Ropa Dama'),
+(2, 'Maquillaje'),
+(3, 'Calzado'),
+(4, 'Accesorios'),
+(5, 'Ropa Dama'),
+(6, 'Maquillaje'),
+(7, 'Calzado'),
+(8, 'Accesorios'),
+(9, 'Lencería');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `clientes`
+--
+
+CREATE TABLE `clientes` (
+  `id_cliente` int NOT NULL,
+  `cedula_rif` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `nombre_cliente` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `email` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `telefono` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `compras`
+--
+
+CREATE TABLE `compras` (
+  `id_compra` int NOT NULL,
+  `id_proveedor` int DEFAULT NULL,
+  `fecha_compra` datetime DEFAULT NULL,
+  `numero_factura_prov` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `total_compra` decimal(12,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `detalle_compra`
+--
+
+CREATE TABLE `detalle_compra` (
+  `id_det_compra` int NOT NULL,
+  `id_compra` int DEFAULT NULL,
+  `id_producto` int DEFAULT NULL,
+  `cantidad_comprada` int DEFAULT NULL,
+  `costo_unitario` decimal(12,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `detalle_movimiento`
+--
+
+CREATE TABLE `detalle_movimiento` (
+  `id_det_movimiento` int NOT NULL,
+  `id_movimiento` int DEFAULT NULL,
+  `id_producto` int DEFAULT NULL,
+  `cantidad` int DEFAULT NULL,
+  `saldo_anterior` int DEFAULT NULL,
+  `saldo_nuevo` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `direcciones`
+--
+
+CREATE TABLE `direcciones` (
+  `id_direccion` int NOT NULL,
+  `calle` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `avenida` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `sector` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `codigo_postal` varchar(10) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `info_empresa`
+--
+
+CREATE TABLE `info_empresa` (
+  `id_info` int NOT NULL,
+  `nombre_comercial` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `direccion` varchar(255) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `info_empresa`
+--
+
+INSERT INTO `info_empresa` (`id_info`, `nombre_comercial`, `direccion`) VALUES
+(1, 'Inversiones Dios es Amor', 'La Concepción, Zulia');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `inventario_stock`
+--
+
+CREATE TABLE `inventario_stock` (
+  `id_stock` int NOT NULL,
+  `id_producto` int DEFAULT NULL,
+  `cantidad_disponible` int DEFAULT NULL,
+  `stock_minimo` int DEFAULT NULL,
+  `stock_maximo` int DEFAULT NULL,
+  `ultima_actualizacion` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `modulos`
+--
+
+CREATE TABLE `modulos` (
+  `id_modulo` int NOT NULL,
+  `nombre_modulo` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `codigo_interno` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `movimientos_kardex`
+--
+
+CREATE TABLE `movimientos_kardex` (
+  `id_movimiento` int NOT NULL,
+  `tipo_movimiento` enum('ENTRADA','SALIDA','AJUSTE') COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `fecha_movimiento` datetime DEFAULT NULL,
+  `observaciones` text COLLATE utf8mb3_unicode_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `paginas`
+--
+
+CREATE TABLE `paginas` (
+  `id_pagina` int NOT NULL,
+  `nombre_pagina` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `url_acceso` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `id_modulo` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `permisos`
+--
+
+CREATE TABLE `permisos` (
+  `id_permiso` int NOT NULL,
+  `descripcion_accion` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `productos`
+--
+
+CREATE TABLE `productos` (
+  `id_producto` int NOT NULL,
+  `codigo_barras` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `nombre_producto` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `precio_venta` decimal(12,2) DEFAULT NULL,
+  `imagen` varchar(255) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `id_categoria` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `productos`
+--
+
+INSERT INTO `productos` (`id_producto`, `codigo_barras`, `nombre_producto`, `precio_venta`, `imagen`, `id_categoria`) VALUES
+(1, NULL, 'Botas Rojas', 1200.00, 'botasrojas', 1),
+(2, NULL, 'Zapatos Fila', 950.00, 'zapatomi', 1),
+(3, NULL, 'Chaqueta Amarilla', 1500.00, 'chaquetaAmarilla', 1),
+(4, NULL, 'Vestido Rojo', 850.00, 'vestido-rojo', 1),
+(5, NULL, 'Tacones Negros', 1100.00, 'Tacones', 1),
+(6, NULL, 'Botines Altos', 1300.00, 'botinesaltos', 1),
+(7, NULL, 'Chaqueta de Cuadros', 1450.00, 'ChaquetaCuadro', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `proveedores`
+--
+
+CREATE TABLE `proveedores` (
+  `id_proveedor` int NOT NULL,
+  `rif_nit` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `razon_social` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `direccion` text COLLATE utf8mb3_unicode_ci,
+  `telefono` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `roles`
+--
+
+CREATE TABLE `roles` (
+  `id_rol` int NOT NULL,
+  `nombre_rol` varchar(50) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `sucursales`
+--
+
+CREATE TABLE `sucursales` (
+  `id_sucursal` int NOT NULL,
+  `nombre` varchar(100) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `direccion` text COLLATE utf8mb3_unicode_ci,
+  `telefono` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `unidades_medida`
+--
+
+CREATE TABLE `unidades_medida` (
+  `id_unidad` int NOT NULL,
+  `nombre_unidad` varchar(20) COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `abreviatura` varchar(5) COLLATE utf8mb3_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `unidades_medida`
+--
+
+INSERT INTO `unidades_medida` (`id_unidad`, `nombre_unidad`, `abreviatura`) VALUES
+(1, 'Unidad', NULL),
+(2, 'Par', NULL),
+(3, 'Set / Kit', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `usuarios`
+--
+
+CREATE TABLE `usuarios` (
+  `id_usuario` int NOT NULL,
+  `usuario` varchar(50) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb3_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`id_usuario`, `usuario`, `password`) VALUES
+(1, 'admin', 'Amor2026');
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `asignacion_permisos`
+--
+ALTER TABLE `asignacion_permisos`
+  ADD PRIMARY KEY (`id_asignacion`),
+  ADD KEY `id_rol` (`id_rol`),
+  ADD KEY `id_pagina` (`id_pagina`),
+  ADD KEY `id_permiso` (`id_permiso`);
+
+--
+-- Indices de la tabla `categorias`
+--
+ALTER TABLE `categorias`
+  ADD PRIMARY KEY (`id_categoria`);
+
+--
+-- Indices de la tabla `clientes`
+--
+ALTER TABLE `clientes`
+  ADD PRIMARY KEY (`id_cliente`),
+  ADD UNIQUE KEY `cedula_rif` (`cedula_rif`);
+
+--
+-- Indices de la tabla `compras`
+--
+ALTER TABLE `compras`
+  ADD PRIMARY KEY (`id_compra`),
+  ADD KEY `id_proveedor` (`id_proveedor`);
+
+--
+-- Indices de la tabla `detalle_compra`
+--
+ALTER TABLE `detalle_compra`
+  ADD PRIMARY KEY (`id_det_compra`),
+  ADD KEY `id_compra` (`id_compra`),
+  ADD KEY `id_producto` (`id_producto`);
+
+--
+-- Indices de la tabla `detalle_movimiento`
+--
+ALTER TABLE `detalle_movimiento`
+  ADD PRIMARY KEY (`id_det_movimiento`),
+  ADD KEY `id_movimiento` (`id_movimiento`),
+  ADD KEY `id_producto` (`id_producto`);
+
+--
+-- Indices de la tabla `direcciones`
+--
+ALTER TABLE `direcciones`
+  ADD PRIMARY KEY (`id_direccion`);
+
+--
+-- Indices de la tabla `info_empresa`
+--
+ALTER TABLE `info_empresa`
+  ADD PRIMARY KEY (`id_info`);
+
+--
+-- Indices de la tabla `inventario_stock`
+--
+ALTER TABLE `inventario_stock`
+  ADD PRIMARY KEY (`id_stock`),
+  ADD KEY `id_producto` (`id_producto`);
+
+--
+-- Indices de la tabla `modulos`
+--
+ALTER TABLE `modulos`
+  ADD PRIMARY KEY (`id_modulo`);
+
+--
+-- Indices de la tabla `movimientos_kardex`
+--
+ALTER TABLE `movimientos_kardex`
+  ADD PRIMARY KEY (`id_movimiento`);
+
+--
+-- Indices de la tabla `paginas`
+--
+ALTER TABLE `paginas`
+  ADD PRIMARY KEY (`id_pagina`),
+  ADD KEY `id_modulo` (`id_modulo`);
+
+--
+-- Indices de la tabla `permisos`
+--
+ALTER TABLE `permisos`
+  ADD PRIMARY KEY (`id_permiso`);
+
+--
+-- Indices de la tabla `productos`
+--
+ALTER TABLE `productos`
+  ADD PRIMARY KEY (`id_producto`),
+  ADD KEY `id_categoria` (`id_categoria`);
+
+--
+-- Indices de la tabla `proveedores`
+--
+ALTER TABLE `proveedores`
+  ADD PRIMARY KEY (`id_proveedor`),
+  ADD UNIQUE KEY `rif_nit` (`rif_nit`);
+
+--
+-- Indices de la tabla `roles`
+--
+ALTER TABLE `roles`
+  ADD PRIMARY KEY (`id_rol`);
+
+--
+-- Indices de la tabla `sucursales`
+--
+ALTER TABLE `sucursales`
+  ADD PRIMARY KEY (`id_sucursal`);
+
+--
+-- Indices de la tabla `unidades_medida`
+--
+ALTER TABLE `unidades_medida`
+  ADD PRIMARY KEY (`id_unidad`);
+
+--
+-- Indices de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  ADD PRIMARY KEY (`id_usuario`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `asignacion_permisos`
+--
+ALTER TABLE `asignacion_permisos`
+  MODIFY `id_asignacion` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `categorias`
+--
+ALTER TABLE `categorias`
+  MODIFY `id_categoria` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT de la tabla `clientes`
+--
+ALTER TABLE `clientes`
+  MODIFY `id_cliente` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `compras`
+--
+ALTER TABLE `compras`
+  MODIFY `id_compra` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `detalle_compra`
+--
+ALTER TABLE `detalle_compra`
+  MODIFY `id_det_compra` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `detalle_movimiento`
+--
+ALTER TABLE `detalle_movimiento`
+  MODIFY `id_det_movimiento` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `direcciones`
+--
+ALTER TABLE `direcciones`
+  MODIFY `id_direccion` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `info_empresa`
+--
+ALTER TABLE `info_empresa`
+  MODIFY `id_info` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `inventario_stock`
+--
+ALTER TABLE `inventario_stock`
+  MODIFY `id_stock` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `modulos`
+--
+ALTER TABLE `modulos`
+  MODIFY `id_modulo` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `movimientos_kardex`
+--
+ALTER TABLE `movimientos_kardex`
+  MODIFY `id_movimiento` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `paginas`
+--
+ALTER TABLE `paginas`
+  MODIFY `id_pagina` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `permisos`
+--
+ALTER TABLE `permisos`
+  MODIFY `id_permiso` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `productos`
+--
+ALTER TABLE `productos`
+  MODIFY `id_producto` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT de la tabla `proveedores`
+--
+ALTER TABLE `proveedores`
+  MODIFY `id_proveedor` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `id_rol` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `sucursales`
+--
+ALTER TABLE `sucursales`
+  MODIFY `id_sucursal` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `unidades_medida`
+--
+ALTER TABLE `unidades_medida`
+  MODIFY `id_unidad` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  MODIFY `id_usuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `asignacion_permisos`
+--
+ALTER TABLE `asignacion_permisos`
+  ADD CONSTRAINT `asignacion_permisos_ibfk_1` FOREIGN KEY (`id_rol`) REFERENCES `roles` (`id_rol`),
+  ADD CONSTRAINT `asignacion_permisos_ibfk_2` FOREIGN KEY (`id_pagina`) REFERENCES `paginas` (`id_pagina`),
+  ADD CONSTRAINT `asignacion_permisos_ibfk_3` FOREIGN KEY (`id_permiso`) REFERENCES `permisos` (`id_permiso`);
+
+--
+-- Filtros para la tabla `compras`
+--
+ALTER TABLE `compras`
+  ADD CONSTRAINT `compras_ibfk_1` FOREIGN KEY (`id_proveedor`) REFERENCES `proveedores` (`id_proveedor`);
+
+--
+-- Filtros para la tabla `detalle_compra`
+--
+ALTER TABLE `detalle_compra`
+  ADD CONSTRAINT `detalle_compra_ibfk_1` FOREIGN KEY (`id_compra`) REFERENCES `compras` (`id_compra`),
+  ADD CONSTRAINT `detalle_compra_ibfk_2` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`);
+
+--
+-- Filtros para la tabla `detalle_movimiento`
+--
+ALTER TABLE `detalle_movimiento`
+  ADD CONSTRAINT `detalle_movimiento_ibfk_1` FOREIGN KEY (`id_movimiento`) REFERENCES `movimientos_kardex` (`id_movimiento`),
+  ADD CONSTRAINT `detalle_movimiento_ibfk_2` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`);
+
+--
+-- Filtros para la tabla `inventario_stock`
+--
+ALTER TABLE `inventario_stock`
+  ADD CONSTRAINT `inventario_stock_ibfk_1` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`);
+
+--
+-- Filtros para la tabla `paginas`
+--
+ALTER TABLE `paginas`
+  ADD CONSTRAINT `paginas_ibfk_1` FOREIGN KEY (`id_modulo`) REFERENCES `modulos` (`id_modulo`);
+
+--
+-- Filtros para la tabla `productos`
+--
+ALTER TABLE `productos`
+  ADD CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
